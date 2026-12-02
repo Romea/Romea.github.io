@@ -227,6 +227,9 @@ scholar:
   type_order: [article, inproceedings]
   sort_by: year, month
   order: reverse
+  # Lab list (Publications page and publications.bib): papers co-authored by Johann.
+  # Each person's page shows all of their own papers with its own query.
+  query: "@*[author ~= Laconte && scope != hidden]"
   bibtex_skip_fields: 
     - abstract
     - month_numeric
