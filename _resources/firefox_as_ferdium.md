@@ -2,7 +2,7 @@
 title: "Turning a Firefox profile into Ferdium"
 author: t_montagnon
 resource_category: tutorials
-order: 4
+order: 1
 icon: fab fa-firefox-browser
 description: "Ferdium is handy but heavy. A dedicated Firefox profile does the same job, with one less piece of software to keep up to date."
 header:
