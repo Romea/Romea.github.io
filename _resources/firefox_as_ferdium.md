@@ -5,11 +5,7 @@ resource_category: tutorials
 order: 1
 icon: fab fa-firefox-browser
 description: "Ferdium is handy but heavy. A dedicated Firefox profile does the same job, with one less piece of software to keep up to date."
-header:
-  teaser: /assets/images/blog/firefox-ferdium.webp
 ---
-
-<img class="resource-banner" src="/assets/images/blog/firefox-ferdium.webp" alt="Firefox window with messaging apps pinned in a sidebar" width="1200" height="300">
 
 Today I'm sharing a short Linux tutorial on turning a Firefox profile into Ferdium.
 You'll see, it's great: no more fiddling with Ferdium, and one piece of software
