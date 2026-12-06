@@ -1,88 +1,60 @@
 ---
-title: "LLMs: tips and good practice"
-description: Practical workflows, reusable instructions and scientific responsibility when using language models.
+title: "Using LLMs in research"
+description: What to check before using LLM output in code, proofs or papers.
 author: m_ounally
 resource_category: llms
 order: 2
 icon: far fa-comments
-last_modified_at: 2026-11-19
+last_modified_at: 2026-12-06
 ---
 
-Use a model for a task you can check: explaining a passage, reviewing a
-paragraph or checking an implementation. Keep the paper, code or data beside
-you while you work.
+Use LLMs if they help. You still need to understand the work.
 
-## Before using a tool
+## The rule
 
-Choose a task for which you can check the answer. Keep unpublished manuscripts,
-internal projects, personal data and confidential material within the tools
-and arrangements approved for that work. Ask your supervisor when the status
-of a document or service is unclear.
+[Johann Laconte](/people/jlaconte/), to students:
 
-INRAE's [responsible-use guidance](https://science-ouverte.inrae.fr/sites/default/files/2025-11/FICHE%20IA%20notice%20n%E2%94%AC%E2%96%911%20191125.pdf)
-sets out practical precautions for using generative AI. Check the current
-institutional guidance and the rules of the intended journal or conference.
+> Remain in control of what you produce.
 
-## Reading papers
+**If you cannot explain the code or reproduce the proof, it stays out of your results.**
+“Because the model said so” will not get you very far at the whiteboard.
 
-Keep the original paper open. Give the model a focused question and the
-relevant material, when sharing it is permitted. Ask it to identify the
-assumptions, evidence and limitations, with references to specific sections
-or equations. Read those passages yourself before using the answer.
+## Three prompts to try
 
-A useful starting instruction is:
+**Maths.** Ask for help with a step, then close the chat and redo the proof yourself.
 
-> Use the supplied paper to identify its research question, assumptions,
-> method and experimental evidence. For each point, give the relevant section
-> or equation. Separate the authors' claims from your own interpretation.
-> Mark anything that the paper does not establish.
+> Give me one hint for the next step. Do not finish the proof. List the assumptions I need.
 
-Check every reference against the original publication or a trusted archive.
-Keep your bibliography in a reference manager. A plausible title or a working
-link alone does not establish that a paper supports a claim.
+**Code.** Explain each line and test a small case with a known answer.
 
-## Writing and code
+> Review this function against this equation. Check units, coordinate frames and edge cases. Flag mismatches; do not rewrite the code.
 
-For a draft, specify the intended reader and the point of the paragraph.
-Check that an edit preserves the scientific meaning, scope and attribution.
-The authors should be able to explain and defend every statement they keep.
+**Reading.** Read the passages yourself before keeping the answer.
 
-For code, describe the expected behaviour, assumptions, inputs and units.
-Read the proposed changes and check them with independent examples or tests.
-Review software affecting a physical robot before it is used in an experiment.
+> Use only this paper. For each claim, give a page, equation or figure. Say when the paper does not establish something. Do not invent references.
 
-## Scientific responsibility
+## Before you submit
 
-Keep a clear distinction between a suggestion, a hypothesis and an established
-result. Do not present generated data, references or explanations as something
-you measured or demonstrated. Check derivations, assumptions and code yourself,
-and keep enough detail for a colleague to reproduce the work.
+- Match the maths to the code that produced the figures. Same assumptions, units and method.
+- Rerun the saved version of your code. Keep its settings with the results.
+- Open every reference. Check that it exists **and supports your claim**.
+- No invented experiments, measurements or citations. Ever.
+- Keep unpublished, personal and confidential material out of public chatbots.
+- Tell your coauthors about substantial LLM assistance. Follow your venue's disclosure rules ([IEEE](https://journals.ieeeauthorcenter.ieee.org/become-an-ieee-journal-author/publishing-ethics/guidelines-and-policies/submission-and-peer-review-policies/), where applicable).
 
-Discuss substantial assistance with your coauthors. Preserve credit for the
-people and sources behind the work, and keep a record of uses that affect the
-method, analysis or manuscript. Scientific judgement and responsibility remain
-with the researchers.
+**If the code and maths disagree, do not submit. Fix them.**
+A deadline is a poor excuse for a result nobody can reproduce.
 
-For a submitted paper, follow the venue's disclosure requirements. IEEE's
-[AI-generated content policy](https://journals.ieeeauthorcenter.ieee.org/become-an-ieee-journal-author/publishing-ethics/guidelines-and-policies/submission-and-peer-review-policies/)
-distinguishes generated content from editing assistance. Check the current
-policy for your publication rather than assuming that one rule applies everywhere.
+Your coauthors trust you. Other researchers may build on your results. Checking
+the work is a responsibility to the scientific community, including when a
+model helped produce it.
 
-## Reusable instructions and skills
+## Keep what works
 
-For a recurring task, keep a short instruction file describing the inputs,
-the expected result, the sources to use and the checks to perform. This can
-form the basis of a reusable skill for paper reading, code review or editing.
-Give it a narrow purpose and revise it when it repeatedly misses something.
+Save useful prompts in a short instruction file or skill, with the sources
+and checks to use. Test it on a problem you already understand.
 
-For example, a paper-reading workflow can ask for the research question,
-assumptions, closest comparisons and evidence, with a source location for each
-point. Try it on a paper you know well before relying on it for new material.
-The reading instruction above is a starting point for that exercise.
+## Reading
 
-## Further reading
-
-- Liu et al., [Lost in the Middle: How Language Models Use Long Contexts](https://aclanthology.org/2024.tacl-1.9/), TACL 2024.
-  Explores how the position of information in a long input affects retrieval.
-- Lewis et al., [Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](https://arxiv.org/abs/2005.11401), NeurIPS 2020.
-  Introduces a method combining retrieved documents with language generation.
+- Liu et al., [Lost in the Middle](https://aclanthology.org/2024.tacl-1.9/), TACL 2024.
+- Lewis et al., [Retrieval-Augmented Generation](https://arxiv.org/abs/2005.11401), NeurIPS 2020.

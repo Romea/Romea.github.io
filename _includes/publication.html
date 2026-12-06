@@ -1,4 +1,4 @@
-<article class="publication">
+<article class="publication" data-topics="{{ publication.tags | jsonify | escape }}">
   {% if publication.image %}
   <a class="publication-preview{% if publication.image_fit == 'contain' %} publication-diagram{% endif %}" href="{{ publication.url | relative_url }}" aria-label="{{ publication.title | escape }}">
     <img src="{{ publication.image | relative_url }}" alt="{{ publication.alt | escape }}" width="800" height="450" loading="lazy">
@@ -16,5 +16,8 @@
       {% if publication.hal %}<a href="{{ publication.hal }}">HAL</a>{% endif %}
       {% if publication.pdf %}<a href="{{ publication.pdf | relative_url }}">PDF</a>{% endif %}
     </p>
+    {% unless include.compact %}{% if publication.tags.size > 0 %}
+    <p class="publication-tags">{% for tag in publication.tags %}<span class="publication-tag" data-topic="{{ tag | slugify }}"><i class="fas fa-tag" aria-hidden="true"></i> {{ tag }}</span>{% endfor %}</p>
+    {% endif %}{% endunless %}
   </div>
 </article>

@@ -2,6 +2,7 @@
 title: "Traversability Analysis in Natural Environments"
 year: 2025
 reference: philippe2024collision
+research_tags: [Navigation, Perception and mapping]
 author: j_laconte
 publication_date: "2025-05"
 publication_type: conference

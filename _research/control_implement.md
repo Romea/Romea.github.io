@@ -2,6 +2,7 @@
 title: "A Novel Control Strategy for Offset Points Tracking in the Context of Agricultural Robotics"
 year: 2025
 reference: wembe2025
+research_tags: [Control]
 author: j_laconte
 publication_date: "2025-05"
 publication_type: conference

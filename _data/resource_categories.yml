@@ -4,8 +4,7 @@
   title: Reading and writing
 - id: tutorials
   title: Tutorials
-# Hidden with the simulation and LLM guides (see exclude in _config.yml).
-# - id: research-tools
-#   title: Research tools
-# - id: llms
-#   title: Language models in research
+- id: research-tools
+  title: Research tools
+- id: llms
+  title: Language models in research

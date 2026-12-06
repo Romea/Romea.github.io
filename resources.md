@@ -26,11 +26,26 @@ header:
   <a href="{{ '/publications/' | relative_url }}">Full bibliography</a>
 </div>
 
-<div class="publication-list">
+<fieldset class="paper-filter" data-paper-filter hidden>
+  <legend><i class="fas fa-tag" aria-hidden="true"></i> Filter by topic</legend>
+  <div class="paper-filter__options">
+    {% for tag in site.data.publication_tags %}
+    <label data-topic="{{ tag | slugify }}"><input type="checkbox" value="{{ tag | escape }}" aria-controls="research-papers">{{ tag }}</label>
+    {% endfor %}
+  </div>
+  <div class="paper-filter__status">
+    <p role="status" aria-live="polite"></p>
+    <button type="button" disabled>Clear filters</button>
+  </div>
+</fieldset>
+
+<div class="publication-list" id="research-papers">
 {% for publication in site.data.publications %}
   {% include publication.html %}
 {% endfor %}
 </div>
+
+<script src="{{ '/assets/js/paper-filter.js' | relative_url }}" defer></script>
 
 ## Work with us
 

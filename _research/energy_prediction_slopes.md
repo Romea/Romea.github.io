@@ -3,6 +3,7 @@ title: "Energy Prediction on Sloping Ground for Quadruped Robots"
 excerpt: "Predicting a quadruped's energy use from the slope and direction of travel."
 year: 2025
 reference: ounally2025energy
+research_tags: [Energy]
 author: m_ounally
 publication_date: "2025-09"
 publication_type: workshop

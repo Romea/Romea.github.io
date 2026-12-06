@@ -39,10 +39,12 @@ Jekyll::Hooks.register :site, :post_read do |site|
       "alt" => page.data["image_alt"] || page.data["title"],
       "image_fit" => page.data["image_fit"], "image_credit" => page.data["image_credit"],
       "summary" => page.data["excerpt"],
+      "tags" => page.data.fetch("research_tags", []),
       "byline" => "#{paper.fetch('authors', []).first.to_s.split.last} et al."
     )
   end
   site.data["publications"] = publications.sort_by { |paper| [paper["date"], paper["title"]] }.reverse
+  site.data["publication_tags"] = publications.flat_map { |paper| paper["tags"] }.uniq.sort
   site.data["home_publications"] = site.data["publications"].select do |paper|
     paper["status"] == "published" && %w[journal conference].include?(paper["type"])
   end.first(3)

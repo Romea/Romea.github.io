@@ -2,6 +2,7 @@
 title: "Feeling the Force: A Nuanced Physics-based Traversability Sensor for Navigation in Unstructured Vegetation"
 year: 2025
 reference: khizar2025feeling
+research_tags: [Navigation, Physical interaction]
 author: z_khizar
 publication_date: "2025-09"
 publication_type: conference

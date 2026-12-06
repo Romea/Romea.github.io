@@ -1,0 +1,12 @@
+services:
+  site:
+    image: ghcr.io/romea/rleaf-site:preview
+    build: .
+    pull_policy: missing
+    init: true
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    ports:
+      - "127.0.0.1:8777:4000"
+      - "127.0.0.1:35729:35729"
+    volumes:
+      - .:/site

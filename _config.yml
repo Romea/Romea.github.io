@@ -51,13 +51,13 @@ exclude:
   - CLAUDE.md
   - _drafts
   - README.md
+  - Dockerfile
+  - compose.yml
   - scripts
   - vendor
   - _people/template.md
   - _research/template.md
-  # Guides kept as Markdown but not published for now.
-  - _resources/simulation.md
-  - _resources/llms.md
+  - _resources/template.md
   - assets/images/research/feeling_the_force/readme.md
   - assets/images/publications/README.md
   - assets/people/mohamed-ounally.jpeg

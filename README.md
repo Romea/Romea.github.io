@@ -6,7 +6,23 @@ Robotics Laboratory for the Environment and Autonomous Farming, INRAE.
 
 ## Local preview
 
-Requires Ruby 3.4 and Bundler.
+With Docker:
+
+```sh
+docker compose up
+```
+
+Open http://localhost:8777. Edits reload automatically. Press Ctrl+C to stop.
+To build without starting the server:
+
+```sh
+docker compose run --rm site build
+```
+
+The image is `ghcr.io/romea/rleaf-site:preview`. Compose builds it locally if needed.
+Run `docker compose pull` to get an updated image once it is published.
+
+Or use Ruby 3.4 and Bundler:
 
 ```sh
 bundle install
@@ -18,18 +34,21 @@ Open http://localhost:4000.
 ## Content
 
 - `_people/` and `_data/authors.yml`: team profiles.
-- `_research/`: article pages and the automatic homepage selection.
+- `_research/`: article pages and the automatic homepage selection. Copy `template.md`
+  for a new paper; choose one or two `research_tags` to filter Research. The bibliography
+  does not use these tags.
 - `_data/research_areas.yml`: research themes.
 - `_data/projects.yml`: projects led by Johann.
-- `_bibliography/references.bib`: bibliography, refreshed from HAL and Semantic Scholar at each
-  build and every Monday. A member's papers are included by adding `semantic_scholar_id` (and
+- `_bibliography/references.bib`: GitHub Actions refreshes it from HAL and Semantic Scholar
+  on builds and every Monday. A member's papers are included by adding `semantic_scholar_id` (and
   optionally `hal_id`) in `_data/authors.yml`. Publications lists only papers co-authored by
   Johann (`query` in `_config.yml`); each member's page lists all of their papers. Entries are
   never deleted automatically; to hide a wrong one, keep it and add `scope={hidden}`. Google
   Scholar has no API, so it is not a source.
 - Photos can be added at any size: pages crop them, and the build compresses JPEGs and removes
   their metadata. Use `image_fit: contain` for a diagram that must stay complete.
-- `_resources/`: student information and research guides.
+- `_resources/`: student information, guides and tutorials. Copy `template.md`
+  for a new tutorial and use your own author ID.
 
 Drafts in `_drafts/` are excluded from the site.
 

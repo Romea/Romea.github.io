@@ -2,6 +2,7 @@
 title: "A Predictive Control Strategy to Offset-Point Tracking for Agricultural Mobile Robots"
 year: 2026
 reference: wembe2026
+research_tags: [Control]
 author: j_laconte
 publication_date: "2026-04-02"
 publication_type: journal

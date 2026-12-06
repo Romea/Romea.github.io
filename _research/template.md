@@ -2,6 +2,7 @@
 title: Paper title
 excerpt: A short description of the research question and result.
 author: m_ounally
+research_tags: [Control]
 publication_date: "2026-11"
 publication_type: conference
 publication_status: published
@@ -20,6 +21,10 @@ Types: journal, conference, workshop, preprint. Status: published or preprint.
 For an existing bibliography entry, use reference: its-key instead of paper.
 The bibliography is refreshed separately from HAL, without requiring a writeup.
 Use image_fit: contain for annotated diagrams that must remain intact. -->
+
+<!-- Choose one or two research_tags from:
+Perception and mapping, Navigation, Control, Physical interaction, Energy.
+These tags filter the Research page only; leave BibTeX entries unchanged. -->
 
 Introduce the research question, method and evidence. Link to data and code
 where they are available. State the scope and limitations of the results.

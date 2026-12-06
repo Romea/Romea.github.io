@@ -2,6 +2,7 @@
 title: "When and Where Localization Fails: An Analysis of the Iterative Closest Point in Evolving Environment"
 year: 2025
 reference: ardannaoui_2025_icp_analysis
+research_tags: [Perception and mapping]
 author: a_dannaoui
 publication_date: "2025-09"
 publication_type: conference

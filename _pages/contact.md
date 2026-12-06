@@ -4,65 +4,30 @@ title: "Contact Us"
 excerpt: "Contact R-LEAF at INRAE, 9 avenue Blaise Pascal, 63170 Aubière, France."
 layout: single-no-update
 ---
-  <style>
-    .contact-container {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-around;
-      padding: 20px;
-      padding-top:5px;
-    }
-
-    .address {
-      flex: 1;
-      margin: 10px;
-      padding: 15px;
-    }
-
-    .map {
-      max-width: 1200px;
-      margin: 10px;
-      overflow: hidden;
-      padding-bottom: 56.25%; /* 16:9 aspect ratio */
-      position: relative;
-      height: 0;
-    }
-    .map iframe {
-    left: 0;
-    top: 0;
-    height: 100%;
-    width: 100%;
-    position: absolute;
-    }
-
-    .contacts {
-      flex: 1;
-      margin: 10px;
-      padding: 15px;
-    }
-    .contact-container *{
-        margin-top:0;
-    }
-  </style>
-
 <div class="contact-container">
-  <div class="address">
-    <h2>In person</h2>
+  <section>
+    <h2><i class="fas fa-map-marker-alt" aria-hidden="true"></i> In person</h2>
     <p>INRAE Clermont Ferrand <br> site des Cézeaux</p>
     <p>9 Av. Blaise Pascal<br>63170 Aubière<br>France</p>
-  </div>
+  </section>
 
-  <div class="contacts">
-    <h2>By email</h2>
-      <h3 style="margin-bottom:0cm;margin-top:0cm;">Johann Laconte</h3>
-      <p style="margin-bottom:.4cm;">Research Director (Directeur de recherche), INRAE</p>
+  <section>
+    <h2><i class="far fa-envelope" aria-hidden="true"></i> By email</h2>
+      <h3>Johann Laconte</h3>
+      <p>Research Director (Directeur de recherche), INRAE</p>
 
       <a href="mailto:johann.laconte@inrae.fr">johann.laconte@inrae.fr</a>
-  </div>
+  </section>
 </div>
 
-<div class="map">
-<iframe title="Location of INRAE, site des Cézeaux" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3312621.71545094!2d2.841161181496136!3d45.42958208018379!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47f71c725e987159%3A0x96e39073e33036a4!2sInrae%20Clermont%20Ferrand%20Site%20Des%20C%C3%A9zeaux!5e0!3m2!1sen!2sfr!4v1708511499818!5m2!1sen!2sfr" width="100%" height="600px" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+<div class="contact-map" data-contact-map>
+  <img src="{{ '/assets/images/field/lab-park.webp' | relative_url }}" alt="Park beside the laboratory on the Cézeaux campus" width="1200" height="300" loading="lazy">
+  <button type="button" hidden>Show map</button>
+  <template>
+    <iframe title="Location of INRAE, site des Cézeaux" src="https://www.google.com/maps?q=INRAE%209%20avenue%20Blaise%20Pascal%2063170%20Aubi%C3%A8re&amp;z=16&amp;output=embed" width="800" height="450" allowfullscreen="" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </template>
 </div>
 
+<p><a href="https://www.google.com/maps/search/?api=1&amp;query=INRAE%209%20avenue%20Blaise%20Pascal%2063170%20Aubi%C3%A8re">Open in Google Maps</a></p>
 
+<script src="{{ '/assets/js/contact-map.js' | relative_url }}" defer></script>

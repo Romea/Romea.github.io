@@ -2,6 +2,7 @@
 title: "Energy Consumption Analysis for Agricultural robots"
 year: 2024
 reference: bras2024toward
+research_tags: [Energy]
 author: j_laconte
 publication_date: "2024-10"
 publication_type: preprint

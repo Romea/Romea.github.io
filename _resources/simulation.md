@@ -5,7 +5,7 @@ author: m_ounally
 resource_category: research-tools
 order: 1
 icon: fas fa-cubes
-last_modified_at: 2026-11-19
+last_modified_at: 2026-12-06
 ---
 
 Start with the question you need to test. A navigation experiment may need
@@ -20,12 +20,41 @@ and terrain model. These requirements lead to different simulation choices.
 | [Isaac Sim](https://docs.isaacsim.omniverse.nvidia.com/latest/) | Developing perception pipelines and scenes with rendered sensor data. Its RTX sensors require compatible NVIDIA hardware. |
 | [Project Chrono](https://api.projectchrono.org/vehicle_terrain.html) | Studying vehicle dynamics and vehicle–terrain interaction. Its terrain models include deformable ground; choose and calibrate the formulation for the phenomenon being studied. |
 | [MuJoCo](https://mujoco.readthedocs.io/en/stable/overview.html) | Working on articulated robot dynamics, contact and control. It provides a physics engine with C and Python interfaces. |
-| [CropCraft](https://github.com/Romea/cropcraft) | Generating agricultural scenes for robotics experiments. It creates the field geometry; the simulator provides the dynamics and sensor models. |
+| [CropCraft](https://github.com/Romea/cropcraft) | Generating crop fields as Blender scenes and Gazebo models. It can also render RGB images and semantic masks; a simulator is needed for robot dynamics. |
 
-For a ROS 2 project, first check that you can run the robot, publish its sensor
-data and send a control command. For a contact study, first reproduce a small
-experiment for which you have measurements. A detailed scene becomes useful
-once the quantities needed for the study behave as expected.
+## A few starting points
+
+### I want to test a ROS 2 navigation stack
+
+Start with Gazebo: one robot, flat ground and a short route. Use
+[`ros_gz_bridge`](https://gazebosim.org/docs/latest/ros2_integration/) to connect
+the required sensors and commands. Check the clock, coordinate frames and
+odometry, then measure path tracking error. Add rows, slopes or obstacles once
+this small test works.
+
+### I want to test perception in different crop fields
+
+Use CropCraft to vary the row spacing, plants and field layout. For an image
+segmentation test, its [rendering example](https://github.com/Romea/cropcraft#image-capture)
+produces paired RGB images and semantic masks. To test a moving robot, use
+the exported Gazebo model. Isaac Sim is another option for camera and lidar
+simulation, with a separate scene import step. Keep the path and sensor
+settings fixed while changing the field to compare the effect on your method.
+
+### I want to study wheel slip on soft ground
+
+Start with a wheel and a small terrain patch in Project Chrono. Choose a
+[compatible tyre and terrain model](https://api.projectchrono.org/vehicle_terrain.html),
+set the wheel load and compare sinkage, slip and traction with measurements.
+Calibrate the soil parameters before moving to a full vehicle. A visually
+convincing tyre track alone does not validate the contact model.
+
+### I want to test contact control with an articulated robot
+
+MuJoCo is a useful starting point. Begin with a single contact and a simple
+motion. Check the force, joint torque limits and sensitivity to the time step
+before adding a full manipulation task. Compare against a measured case when
+the contact behaviour matters to your result.
 
 ## Build a useful experiment
 

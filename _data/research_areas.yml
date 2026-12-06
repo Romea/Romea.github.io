@@ -8,5 +8,5 @@
   description: Our work covers motion planning and control, from choosing a route to following it on a real robot.
 - title: Interaction with natural environments
   image: /assets/images/field/b1-vegetation.webp
-  alt: Quadruped robot with a manipulator beside a tree
+  alt: Quadruped robot beside trees in an orchard
   description: We study contact with non-rigid environments, and how robots can use that contact to move and manipulate objects.
