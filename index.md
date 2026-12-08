@@ -20,7 +20,7 @@ research unit in Aubière, near Clermont-Ferrand, France.
 
 <aside class="student-links" aria-label="Student information">
   <a class="student-note" href="{{ '/resources/prospectiveStudents/' | relative_url }}">
-    <img class="student-note__image" src="{{ '/assets/images/field/b1-arm.webp' | relative_url }}" alt="Quadruped robot with a manipulator during an outdoor test" width="800" height="300" loading="lazy">
+    <img class="student-note__image student-note__image--robot" src="{{ '/assets/images/field/b1-arm.jpg' | relative_url }}" alt="Quadruped robot with a manipulator during an outdoor test" width="800" height="300" loading="lazy">
     <span><strong>Join the group</strong><span class="student-note__text">How to contact us about an internship, PhD project or research visit.</span></span>
   </a>
   <a class="student-note" href="{{ '/resources/newStudents/' | relative_url }}">

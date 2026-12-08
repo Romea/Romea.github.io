@@ -6,9 +6,10 @@ Robotics Laboratory for the Environment and Autonomous Farming, INRAE.
 
 ## Local preview
 
-With Docker:
+With Docker and Compose installed, from the repository:
 
 ```sh
+git pull --ff-only
 docker compose up
 ```
 
@@ -19,8 +20,8 @@ To build without starting the server:
 docker compose run --rm site build
 ```
 
-The image is `ghcr.io/romea/rleaf-site:preview`. Compose builds it locally if needed.
-Run `docker compose pull` to get an updated image once it is published.
+Compose fetches `ghcr.io/romea/rleaf-site:preview` automatically.
+Generated files stay in the container; your checkout is read-only there.
 
 Or use Ruby 3.4 and Bundler:
 
@@ -35,8 +36,11 @@ Open http://localhost:4000.
 
 - `_people/` and `_data/authors.yml`: team profiles.
 - `_research/`: article pages and the automatic homepage selection. Copy `template.md`
-  for a new paper; choose one or two `research_tags` to filter Research. The bibliography
-  does not use these tags.
+  for a new paper; choose one or two `research_tags`, e.g. `[Control, Energy]`.
+- `_data/research_tags.yml`: tag names and colours. Add `Simulation: blue` under
+  `tags` to create a tag. Choose blue, teal, purple, brown or green, or define a
+  dark colour under `colors`. Backgrounds and borders are automatic. Only tags
+  used by a paper appear in the Research filter.
 - `_data/research_areas.yml`: research themes.
 - `_data/projects.yml`: projects led by Johann.
 - `_bibliography/references.bib`: GitHub Actions refreshes it from HAL and Semantic Scholar

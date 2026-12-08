@@ -1,0 +1,16 @@
+# Add a tag under "tags", then use its exact name in an article's research_tags.
+# Choose a colour name below. Backgrounds and borders are automatic.
+tags:
+  Perception and mapping: blue
+  Navigation: teal
+  Control: purple
+  Physical interaction: brown
+  Energy: green
+
+# To add a colour, give it a name and a dark hex value (keep the quotes).
+colors:
+  blue: "#315b78"
+  teal: "#205f62"
+  purple: "#4d526d"
+  brown: "#775533"
+  green: "#4a6330"
